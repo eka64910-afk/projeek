@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KartuKisah Studio — Step 1</title>
+  <title>KartuKisah Studio — Step 2</title>
   <style>
     :root {
       --bg: #f5f6f8;
@@ -13,6 +13,8 @@
       --border: #e5e7eb;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
       --radius: 14px;
     }
 
@@ -29,7 +31,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 110px; /* ruang untuk navigasi bawah */
+      padding-bottom: 118px;
     }
 
     /* Header */
@@ -43,7 +45,7 @@
     }
 
     .header-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -82,47 +84,175 @@
       font-weight: 400;
     }
 
-    .badge-step {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #bfdbfe;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
     }
 
     /* Main */
     main {
-      max-width: 720px;
+      max-width: 760px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: 18px 16px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .intro {
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .intro h2 {
-      font-size: 19px;
-      margin-bottom: 4px;
+      font-size: 18px;
+      margin-bottom: 2px;
     }
 
     .intro p {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
     }
 
-    /* List Kartu Divisi */
+    /* Story Cards */
     .card-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .story-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stage-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-riset { background: #ffedd5; color: #c2410c; }
+    .badge-cerita { background: #d1fae5; color: #047857; }
+    .badge-visual { background: #e0e7ff; color: #4338ca; }
+
+    .story-content {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .story-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f3f4f6;
+      flex-wrap: wrap;
+    }
+
+    .owner-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm.danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-soft);
+    }
+
+    /* Role Cards (Tim) */
     .role-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -132,13 +262,6 @@
       align-items: center;
       gap: 14px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .role-card:hover {
-      border-color: #93c5fd;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transform: translateY(-1px);
     }
 
     .avatar {
@@ -153,41 +276,19 @@
       flex-shrink: 0;
     }
 
-    .role-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .role-info { flex: 1; min-width: 0; }
+    .role-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+    .role-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: var(--muted); }
+    .role-desc { font-size: 13px; color: var(--muted); }
 
-    .role-name {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .role-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #f3f4f6;
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
       color: var(--muted);
-    }
-
-    .role-desc {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .arrow-icon {
-      color: #9ca3af;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 14px;
     }
 
     /* Bottom Navigation */
@@ -203,7 +304,7 @@
     }
 
     .bottom-inner {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -232,30 +333,11 @@
       color: var(--text);
     }
 
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .stage-indicator { text-align: center; font-size: 12px; color: var(--muted); }
+    .stage-indicator strong { display: block; font-size: 14px; color: var(--text); }
 
-    .stage-indicator {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stage-indicator strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .stage-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
+    .stage-pills { display: flex; gap: 8px; overflow-x: auto; }
     .pill {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -270,20 +352,10 @@
       align-items: center;
       gap: 6px;
     }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Modal Detail */
+    /* Modal Form & Detail */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -294,60 +366,56 @@
       padding: 16px;
       z-index: 50;
     }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
+    .modal-backdrop.show { display: flex; }
 
     .modal {
       background: var(--surface);
       border-radius: 16px;
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
-    .modal-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .modal h3 { font-size: 17px; margin-bottom: 14px; }
 
-    .modal-body p {
-      font-size: 14px;
-      color: #374151;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .modal-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    .modal-box strong {
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
       display: block;
-      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
       color: var(--text);
     }
-
-    .close-btn {
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
       width: 100%;
-      padding: 10px;
-      border: none;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
       font-size: 14px;
-      cursor: pointer;
+      outline: none;
     }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea { min-height: 95px; resize: vertical; }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-cancel { background: #f3f4f6; border: 1px solid var(--border); color: var(--text); }
+    .btn-save { background: var(--accent); border: none; color: #fff; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -358,20 +426,26 @@
         <div class="brand-logo">K</div>
         <div>
           <h1>KartuKisah Studio</h1>
-          <span>Perusahaan Online — Cerita & Produksi Kartu</span>
+          <span>Step 2 · Kelola Cerita Kartu</span>
         </div>
       </div>
-      <div class="badge-step">Step 1 · Konsep</div>
+      <button class="btn-primary" id="addStoryBtn">+ Tambah Kartu</button>
     </div>
   </header>
 
   <main>
-    <div class="intro">
-      <h2 id="stageTitle">Lobi — Tim Inti Studio</h2>
-      <p id="stageSubtitle">Pilih salah satu kartu divisi di bawah untuk melihat peran dan output utamanya.</p>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabStories">Kartu Cerita (<span id="storyCount">0</span>)</button>
+      <button class="tab-btn" id="tabTeam">Tim Divisi (6)</button>
     </div>
 
-    <div class="card-list" id="cardList"></div>
+    <div class="intro">
+      <h2 id="stageTitle">Lobi — Semua Kartu Cerita</h2>
+      <p id="stageSubtitle">Buat, edit, dan pindahkan tahap cerita kartu. Data otomatis tersimpan di perangkat ini.</p>
+    </div>
+
+    <div class="card-list" id="storyList"></div>
+    <div class="card-list hidden" id="roleList"></div>
   </main>
 
   <div class="bottom-bar">
@@ -388,164 +462,312 @@
     </div>
   </div>
 
-  <!-- Modal Detail Kartu -->
-  <div class="modal-backdrop" id="modalBackdrop">
+  <!-- Modal Form Tambah / Edit Cerita -->
+  <div class="modal-backdrop" id="formModal">
     <div class="modal">
-      <div class="modal-header">
+      <h3 id="formTitle">Tambah Kartu Cerita</h3>
+      <form id="storyForm">
+        <input type="hidden" id="storyId" />
+        <div class="form-group">
+          <label for="inputTitle">Judul Kartu / Babak</label>
+          <input type="text" id="inputTitle" placeholder="Contoh: Babak 1 — Masalah Utama" required />
+        </div>
+        <div class="form-group">
+          <label for="inputStage">Tahap</label>
+          <select id="inputStage">
+            <option value="riset">Riset & Ide</option>
+            <option value="cerita">Cerita & Naskah</option>
+            <option value="visual">Visual & QC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inputOwner">Penanggung Jawab (Tim)</label>
+          <select id="inputOwner"></select>
+        </div>
+        <div class="form-group">
+          <label for="inputContent">Isi Cerita / Catatan</label>
+          <textarea id="inputContent" placeholder="Tulis ringkasan cerita, dialog, atau arahan visual..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="cancelForm">Batal</button>
+          <button type="submit" class="btn-save">Simpan Kartu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail Tim -->
+  <div class="modal-backdrop" id="roleModal">
+    <div class="modal">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
         <div class="avatar" id="modalAvatar"></div>
         <div>
-          <h3 id="modalName" style="font-size: 17px;"></h3>
-          <span id="modalRole" style="font-size: 13px; color: var(--muted);"></span>
+          <h3 id="modalName" style="margin:0;"></h3>
+          <span id="modalRole" style="font-size:13px; color:var(--muted);"></span>
         </div>
       </div>
-      <div class="modal-body">
-        <p id="modalDesc"></p>
-        <div class="modal-box">
-          <strong>Output Utama:</strong>
-          <span id="modalOutput"></span>
-        </div>
-        <button class="close-btn" id="closeModal">Tutup Kartu</button>
+      <p id="modalDesc" style="font-size:14px; color:#374151; line-height:1.5; margin-bottom:12px;"></p>
+      <div style="background:#f9fafb; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; margin-bottom:16px;">
+        <strong style="display:block; margin-bottom:4px;">Output Utama:</strong>
+        <span id="modalOutput"></span>
       </div>
+      <button class="btn-save" id="closeRoleModal" style="width:100%; padding:10px; border:none; border-radius:10px;">Tutup</button>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY = "kartukisah_stories_v1";
+
     const stages = [
-      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Tim Inti Studio", subtitle: "Semua 6 kartu divisi perusahaan online kamu." },
+      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Semua Kartu", subtitle: "Ringkasan seluruh kartu cerita dan tim studio kamu." },
       { id: "riset", label: "Riset", dot: "#ea580c", title: "Tahap Riset & Ide", subtitle: "Mengumpulkan topik, referensi, dan sudut pandang cerita." },
       { id: "cerita", label: "Cerita", dot: "#10b981", title: "Tahap Cerita & Naskah", subtitle: "Menyusun alur babak dan dialog tiap kartu." },
       { id: "visual", label: "Visual", dot: "#6366f1", title: "Tahap Visual & QC", subtitle: "Mengatur gaya gambar, paket rilis, dan cek mutu." }
     ];
 
     const roles = [
+      { initial: "N", name: "Nara", color: "#ea580c", stage: "riset", short: "Riset topik & sumber", desc: "Mencari ide cerita, tren topik, serta data pendukung agar setiap kartu punya dasar yang kuat.", output: "Ringkasan ide, 3–5 referensi, dan target audiens." },
+      { initial: "K", name: "Kirana", color: "#7c3aed", stage: "visual", short: "Gaya & gambar uji", desc: "Menentukan palet warna, tipografi, dan konsep visual agar tampilan kartu konsisten.", output: "Panduan gaya visual & contoh mockup kartu." },
+      { initial: "B", name: "Bima", color: "#059669", stage: "cerita", short: "Alur cerita & naskah", desc: "Mengubah hasil riset menjadi urutan babak dan naskah cerita yang enak dibaca.", output: "Draf naskah per kartu (opening, isi, penutup)." },
+      { initial: "A", name: "Arka", color: "#2563eb", stage: "visual", short: "Produksi & layout kartu", desc: "Merangkai naskah dan aset visual menjadi kartu interaktif yang siap tampil di HP/laptop.", output: "Halaman kartu final & file siap ekspor." },
+      { initial: "M", name: "Mila", color: "#db2777", stage: "cerita", short: "Paket unggah & promosi", desc: "Menyiapkan judul, caption, dan thumbnail agar cerita kartu siap dibagikan ke klien atau sosial media.", output: "Judul, ringkasan, dan paket publikasi." },
+      { initial: "S", name: "Sora", color: "#ca8a04", stage: "visual", short: "Produser & cek mutu (QC)", desc: "Memeriksa alur, ejaan, dan kerapian tampilan sebelum cerita kartu resmi dirilis.", output: "Checklist lolos QC & catatan revisi akhir." }
+    ];
+
+    const defaultStories = [
       {
-        initial: "N", name: "Nara", color: "#ea580c", stage: "riset",
-        short: "Riset topik & sumber",
-        desc: "Mencari ide cerita, tren topik, serta data pendukung agar setiap kartu punya dasar yang kuat.",
-        output: "Ringkasan ide, 3–5 referensi, dan target audiens."
+        id: "st-1",
+        title: "Riset Topik: UMKM Go Digital",
+        stage: "riset",
+        owner: "Nara",
+        content: "Kumpulkan 3 masalah utama pemilik usaha kecil saat mulai jualan online: bingung promosi, tidak punya katalog rapi, dan susah catat pesanan."
       },
       {
-        initial: "K", name: "Kirana", color: "#7c3aed", stage: "visual",
-        short: "Gaya & gambar uji",
-        desc: "Menentukan palet warna, tipografi, dan konsep visual agar tampilan kartu konsisten.",
-        output: "Panduan gaya visual & contoh mockup kartu."
+        id: "st-2",
+        title: "Babak 1: Opening Cerita Kartu",
+        stage: "cerita",
+        owner: "Bima",
+        content: "\"Dulu pesanan cuma lewat chat dan sering terselip. Setelah pakai katalog kartu rapi, pelanggan langsung paham produk dan harga dalam 10 detik.\""
       },
       {
-        initial: "B", name: "Bima", color: "#059669", stage: "cerita",
-        short: "Alur cerita & naskah",
-        desc: "Mengubah hasil riset menjadi urutan babak dan naskah cerita yang enak dibaca.",
-        output: "Draf naskah per kartu (opening, isi, penutup)."
-      },
-      {
-        initial: "A", name: "Arka", color: "#2563eb", stage: "visual",
-        short: "Produksi & layout kartu",
-        desc: "Merangkai naskah dan aset visual menjadi kartu interaktif yang siap tampil di HP/laptop.",
-        output: "Halaman kartu final & file siap ekspor."
-      },
-      {
-        initial: "M", name: "Mila", color: "#db2777", stage: "cerita",
-        short: "Paket unggah & promosi",
-        desc: "Menyiapkan judul, caption, dan thumbnail agar cerita kartu siap dibagikan ke klien atau sosial media.",
-        output: "Judul, ringkasan, dan paket publikasi."
-      },
-      {
-        initial: "S", name: "Sora", color: "#ca8a04", stage: "visual",
-        short: "Produser & cek mutu (QC)",
-        desc: "Memeriksa alur, ejaan, dan kerapian tampilan sebelum cerita kartu resmi dirilis.",
-        output: "Checklist lolos QC & catatan revisi akhir."
+        id: "st-3",
+        title: "Cek Desain & Warna Kartu",
+        stage: "visual",
+        owner: "Kirana",
+        content: "Gunakan latar putih bersih agar teks mudah dibaca di layar HP, dengan aksen biru untuk tombol aksi utama."
       }
     ];
 
+    let stories = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultStories;
     let currentStageIndex = 0;
+    let activeTab = "stories";
 
-    const cardListEl = document.getElementById("cardList");
-    const stagePillsEl = document.getElementById("stagePills");
-    const stageTitleEl = document.getElementById("stageTitle");
-    const stageSubtitleEl = document.getElementById("stageSubtitle");
-    const stageCountEl = document.getElementById("stageCount");
-    const nextLabelEl = document.getElementById("nextLabel");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
+    function saveStories() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+    }
 
-    // Modal elements
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalAvatar = document.getElementById("modalAvatar");
-    const modalName = document.getElementById("modalName");
-    const modalRole = document.getElementById("modalRole");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalOutput = document.getElementById("modalOutput");
+    function getRole(name) {
+      return roles.find(r => r.name === name) || roles[0];
+    }
+
+    function renderOwnerOptions() {
+      const sel = document.getElementById("inputOwner");
+      sel.innerHTML = roles.map(r => `<option value="${r.name}">${r.name} — ${r.short}</option>`).join("");
+    }
 
     function renderPills() {
-      stagePillsEl.innerHTML = stages.map((st, idx) => `
+      document.getElementById("stagePills").innerHTML = stages.map((st, idx) => `
         <button class="pill ${idx === currentStageIndex ? "active" : ""}" onclick="setStage(${idx})">
           <span class="dot" style="background:${st.dot}"></span>${st.label}
         </button>
       `).join("");
     }
 
-    function renderCards() {
+    function renderContent() {
       const activeStage = stages[currentStageIndex];
-      const filtered = activeStage.id === "lobi"
+      document.getElementById("stageTitle").textContent = activeStage.title;
+      document.getElementById("stageSubtitle").textContent = activeStage.subtitle;
+      document.getElementById("storyCount").textContent = stories.length;
+
+      // Render Story Cards
+      const filteredStories = activeStage.id === "lobi"
+        ? stories
+        : stories.filter(s => s.stage === activeStage.id);
+
+      const storyListEl = document.getElementById("storyList");
+      if (filteredStories.length === 0) {
+        storyListEl.innerHTML = `<div class="empty-state">Belum ada kartu cerita di tahap <strong>${activeStage.label}</strong>. Klik <strong>+ Tambah Kartu</strong> di kanan atas.</div>`;
+      } else {
+        storyListEl.innerHTML = filteredStories.map(s => {
+          const owner = getRole(s.owner);
+          return `
+            <div class="story-card">
+              <div class="story-top">
+                <div class="story-title">${escapeHtml(s.title)}</div>
+                <span class="stage-badge badge-${s.stage}">${s.stage}</span>
+              </div>
+              <div class="story-content">${escapeHtml(s.content)}</div>
+              <div class="story-footer">
+                <div class="owner-chip">
+                  <span class="mini-avatar" style="background:${owner.color}">${owner.initial}</span>
+                  ${owner.name}
+                </div>
+                <div class="card-actions">
+                  <button class="btn-sm" onclick="editStory('${s.id}')">Edit</button>
+                  <button class="btn-sm danger" onclick="deleteStory('${s.id}')">Hapus</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Role Cards
+      const filteredRoles = activeStage.id === "lobi"
         ? roles
         : roles.filter(r => r.stage === activeStage.id);
 
-      stageTitleEl.textContent = activeStage.title;
-      stageSubtitleEl.textContent = activeStage.subtitle;
-
-      cardListEl.innerHTML = filtered.map(role => `
-        <div class="role-card" onclick='openModal(${JSON.stringify(role)})'>
+      document.getElementById("roleList").innerHTML = filteredRoles.map(role => `
+        <div class="role-card" onclick='openRoleModal(${JSON.stringify(role)})'>
           <div class="avatar" style="background:${role.color}">${role.initial}</div>
           <div class="role-info">
-            <div class="role-name">
-              ${role.name}
-              <span class="role-tag">${role.stage.toUpperCase()}</span>
-            </div>
+            <div class="role-name">${role.name} <span class="role-tag">${role.stage.toUpperCase()}</span></div>
             <div class="role-desc">${role.short}</div>
           </div>
-          <div class="arrow-icon">›</div>
+          <span style="color:#9ca3af; font-size:18px; font-weight:600;">›</span>
         </div>
       `).join("");
 
-      stageCountEl.textContent = `${currentStageIndex + 1} DARI ${stages.length}`;
+      // Update Bottom Nav
+      document.getElementById("stageCount").textContent = `${currentStageIndex + 1} DARI ${stages.length}`;
       const nextStage = stages[currentStageIndex + 1];
-      nextLabelEl.textContent = nextStage ? `Berikutnya: ${nextStage.label}` : "Tahap terakhir";
-      prevBtn.disabled = currentStageIndex === 0;
-      nextBtn.disabled = currentStageIndex === stages.length - 1;
+      document.getElementById("nextLabel").textContent = nextStage ? `Berikutnya: ${nextStage.label}` : "Tahap terakhir";
+      document.getElementById("prevBtn").disabled = currentStageIndex === 0;
+      document.getElementById("nextBtn").disabled = currentStageIndex === stages.length - 1;
     }
 
-    function setStage(index) {
-      currentStageIndex = index;
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function setStage(idx) {
+      currentStageIndex = idx;
       renderPills();
-      renderCards();
+      renderContent();
     }
 
-    function openModal(role) {
-      modalAvatar.textContent = role.initial;
-      modalAvatar.style.background = role.color;
-      modalName.textContent = role.name;
-      modalRole.textContent = role.short;
-      modalDesc.textContent = role.desc;
-      modalOutput.textContent = role.output;
-      modalBackdrop.classList.add("show");
-    }
-
-    prevBtn.addEventListener("click", () => {
-      if (currentStageIndex > 0) setStage(currentStageIndex - 1);
+    // Tabs
+    document.getElementById("tabStories").addEventListener("click", () => {
+      activeTab = "stories";
+      document.getElementById("tabStories").classList.add("active");
+      document.getElementById("tabTeam").classList.remove("active");
+      document.getElementById("storyList").classList.remove("hidden");
+      document.getElementById("roleList").classList.add("hidden");
     });
 
-    nextBtn.addEventListener("click", () => {
+    document.getElementById("tabTeam").addEventListener("click", () => {
+      activeTab = "team";
+      document.getElementById("tabTeam").classList.add("active");
+      document.getElementById("tabStories").classList.remove("active");
+      document.getElementById("roleList").classList.remove("hidden");
+      document.getElementById("storyList").classList.add("hidden");
+    });
+
+    // Story Form Modal
+    const formModal = document.getElementById("formModal");
+    document.getElementById("addStoryBtn").addEventListener("click", () => {
+      document.getElementById("formTitle").textContent = "Tambah Kartu Cerita";
+      document.getElementById("storyId").value = "";
+      document.getElementById("storyForm").reset();
+      const currentStage = stages[currentStageIndex].id;
+      if (currentStage !== "lobi") {
+        document.getElementById("inputStage").value = currentStage;
+      }
+      formModal.classList.add("show");
+    });
+
+    document.getElementById("cancelForm").addEventListener("click", () => {
+      formModal.classList.remove("show");
+    });
+
+    formModal.addEventListener("click", (e) => {
+      if (e.target === formModal) formModal.classList.remove("show");
+    });
+
+    document.getElementById("storyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("storyId").value;
+      const payload = {
+        id: id || "st-" + Date.now(),
+        title: document.getElementById("inputTitle").value.trim(),
+        stage: document.getElementById("inputStage").value,
+        owner: document.getElementById("inputOwner").value,
+        content: document.getElementById("inputContent").value.trim()
+      };
+
+      if (id) {
+        const idx = stories.findIndex(s => s.id === id);
+        if (idx !== -1) stories[idx] = payload;
+      } else {
+        stories.unshift(payload);
+      }
+
+      saveStories();
+      formModal.classList.remove("show");
+      renderContent();
+    });
+
+    function editStory(id) {
+      const s = stories.find(item => item.id === id);
+      if (!s) return;
+      document.getElementById("formTitle").textContent = "Edit Kartu Cerita";
+      document.getElementById("storyId").value = s.id;
+      document.getElementById("inputTitle").value = s.title;
+      document.getElementById("inputStage").value = s.stage;
+      document.getElementById("inputOwner").value = s.owner;
+      document.getElementById("inputContent").value = s.content;
+      formModal.classList.add("show");
+    }
+
+    function deleteStory(id) {
+      if (!confirm("Hapus kartu cerita ini?")) return;
+      stories = stories.filter(s => s.id !== id);
+      saveStories();
+      renderContent();
+    }
+
+    // Role Detail Modal
+    const roleModal = document.getElementById("roleModal");
+    function openRoleModal(role) {
+      document.getElementById("modalAvatar").textContent = role.initial;
+      document.getElementById("modalAvatar").style.background = role.color;
+      document.getElementById("modalName").textContent = role.name;
+      document.getElementById("modalRole").textContent = role.short;
+      document.getElementById("modalDesc").textContent = role.desc;
+      document.getElementById("modalOutput").textContent = role.output;
+      roleModal.classList.add("show");
+    }
+
+    document.getElementById("closeRoleModal").addEventListener("click", () => {
+      roleModal.classList.remove("show");
+    });
+
+    roleModal.addEventListener("click", (e) => {
+      if (e.target === roleModal) roleModal.classList.remove("show");
+    });
+
+    // Bottom Nav Buttons
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentStageIndex > 0) setStage(currentStageIndex - 1);
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
       if (currentStageIndex < stages.length - 1) setStage(currentStageIndex + 1);
     });
 
-    document.getElementById("closeModal").addEventListener("click", () => {
-      modalBackdrop.classList.remove("show");
-    });
-
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("show");
-    });
-
     // Init
+    renderOwnerOptions();
     setStage(0);
   </script>
 </body>
