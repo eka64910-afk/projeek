@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KartuKisah Studio — Tahap 5 (YouTube 10m + Sheets + Render)</title>
+  <title>KartuKisah Studio — Tahap 5 (Auto-Anime Director + .webm)</title>
   <style>
     :root {
       --bg: #f5f6f8;
@@ -210,7 +210,7 @@
     .modal-backdrop.show { display: flex; }
 
     .modal {
-      background: var(--surface); border-radius: 16px; max-width: 640px; width: 100%;
+      background: var(--surface); border-radius: 16px; max-width: 680px; width: 100%;
       padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { font-size: 17px; margin-bottom: 12px; }
@@ -237,6 +237,12 @@
       border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 10px;
     }
 
+    .ai-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+
     .hidden { display: none !important; }
 
     @media print {
@@ -254,7 +260,7 @@
         <div class="brand-logo">K</div>
         <div>
           <h1>KartuKisah Studio</h1>
-          <span>Tahap 5 · YouTube 600d (10m) &amp; Render Lokal</span>
+          <span>Tahap 5 · Auto-Anime Director &amp; .webm</span>
         </div>
       </div>
       <div class="header-actions">
@@ -306,7 +312,7 @@
 
     <div class="intro">
       <h2 id="stageTitle">Lobi — Semua Adegan Kartun</h2>
-      <p id="stageSubtitle">Target durasi 600 detik (10 menit). Pantau PJ, VO, prompt, atau render langsung ke .webm.</p>
+      <p id="stageSubtitle">Target durasi 600 detik (10 menit). Cukup isi jalur cerita, mesin anime 2D akan menggerakkan adegan &amp; suara otomatis.</p>
     </div>
 
     <div class="card-list" id="storyList"></div>
@@ -330,22 +336,31 @@
   <!-- Modal Render Video Lokal -->
   <div class="modal-backdrop" id="renderModal">
     <div class="modal">
-      <h3>Render Video Kartun Lokal (.webm)</h3>
+      <h3>Auto-Anime Director — Render Video (.webm)</h3>
+      <div class="ai-chip" id="aiDecisionBadge">AI Sutradara: Menunggu jalur cerita...</div>
       <canvas id="renderCanvas" width="1280" height="720"></canvas>
-      <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+      <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
         <div class="form-group">
           <label for="renderMode">Mode Durasi</label>
           <select id="renderMode">
-            <option value="demo">Mode Uji Cepat (3 dtk / kartu)</option>
-            <option value="full">Durasi Asli Kartu (bisa 600 dtk)</option>
+            <option value="demo">Uji Cepat (6 dtk / kartu)</option>
+            <option value="full">Durasi Asli Kartu (600 dtk)</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="renderAudioFile">Audio VO / Backsound (opsional)</label>
+          <label for="audioEngine">Mesin Suara Otomatis</label>
+          <select id="audioEngine">
+            <option value="both">Backsound + SFX + TTS VO</option>
+            <option value="synth">Backsound + SFX (Masuk .webm)</option>
+            <option value="off">Tanpa Audio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="renderAudioFile">Audio Manual (opsional)</label>
           <input type="file" id="renderAudioFile" accept="audio/*" />
         </div>
       </div>
-      <div class="status-note" id="renderStatus">Siap merender adegan aktif di browser tanpa AI eksternal.</div>
+      <div class="status-note" id="renderStatus">Siap membaca jalur cerita dan menggerakkan anime 2D otomatis.</div>
       <div class="modal-actions">
         <button type="button" class="btn-save" id="startRenderBtn">Mulai Render &amp; Unduh</button>
         <button type="button" class="btn-cancel" id="stopRenderBtn" disabled>Stop</button>
@@ -385,18 +400,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="inputVo">Voice Over / Dialog</label>
+          <label for="inputVo">Voice Over / Dialog (Jalur Cerita)</label>
           <textarea id="inputVo" required></textarea>
         </div>
         <div class="form-group">
-          <label for="inputPrompt">Prompt Visual / Arah Animasi</label>
-          <textarea id="inputPrompt" required></textarea>
+          <label for="inputPrompt">Prompt Visual / Arah Animasi (Opsional — AI bisa menebak)</label>
+          <textarea id="inputPrompt" placeholder="Contoh: lari menghindari laser, atau biarkan kosong agar AI menentukan sendiri"></textarea>
         </div>
         <div class="form-group">
-          <label for="inputImage">Gambar Kartun Adegan (opsional, 16:9)</label>
+          <label for="inputImage">Gambar Override (opsional, tidak wajib)</label>
           <input type="file" id="inputImage" accept="image/*" />
-          <div class="status-note" id="imagePreviewNote">Belum ada gambar terpasang.</div>
-          <button type="button" class="btn-sm" id="clearImageBtn" style="margin-top:6px;">Hapus Gambar Kartu</button>
+          <div class="status-note" id="imagePreviewNote">Mode Auto-Anime aktif (tidak perlu upload gambar).</div>
+          <button type="button" class="btn-sm" id="clearImageBtn" style="margin-top:6px;">Hapus Gambar Override</button>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-cancel" id="cancelForm">Batal</button>
@@ -455,7 +470,7 @@
     const SHEET_URL_KEY = "kartukisah_zulfus_sheet_url";
 
     const stages = [
-      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Semua Adegan Kartun", subtitle: "Target durasi 600 detik (10 menit). Pantau PJ, VO, prompt, atau render langsung ke .webm." },
+      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Semua Adegan Kartun", subtitle: "Target durasi 600 detik (10 menit). Cukup isi jalur cerita, mesin anime 2D akan menggerakkan adegan & suara otomatis." },
       { id: "riset", label: "Riset", dot: "#ea580c", title: "Riset Topik & Gaya Uji", subtitle: "Sumber materi, referensi, dan look-dev." },
       { id: "naskah", label: "Naskah", dot: "#10b981", title: "Naskah, Suara & Thumbnail", subtitle: "Dialog karakter, VO, dan paket unggah." },
       { id: "produksi", label: "Produksi", dot: "#6366f1", title: "Animasi, Render & QC", subtitle: "Prompt visual, render adegan, dan cek mutu." }
@@ -471,9 +486,9 @@
     ];
 
     const defaultScenes = [
-      { id: "zg-1", title: "1. Cold Open & Hook (0:00–0:45)", duration: 45, stage: "riset", owner: "Kirana", vo: "Halo tim Zulfus Gaming! Di episode 10 menit ini kita bongkar momen paling menegangkan.", prompt: "2D cartoon style, clean lineart, warm rim light, slow zoom in, 16:9", image: "" },
-      { id: "zg-2", title: "2. Konflik & Inti Cerita (0:45–8:30)", duration: 465, stage: "naskah", owner: "Bima", vo: "Inti cerita, konflik utama, dan plot twist di gedung arsip.", prompt: "2D cartoon style, dark archive corridor, dynamic camera pans, 16:9", image: "" },
-      { id: "zg-3", title: "3. Klimaks, Outro & CTA (8:30–10:00)", duration: 90, stage: "produksi", owner: "Arka", vo: "Penutup misi, kesimpulan, dan ajakan subscribe Zulfus Gaming.", prompt: "2D cartoon style, wide shot, golden flare, end-screen layout, 16:9", image: "" }
+      { id: "zg-1", title: "1. Cold Open & Hook (0:00–0:45)", duration: 45, stage: "riset", owner: "Kirana", vo: "Halo tim Zulfus Gaming! Di episode 10 menit ini kita bongkar rencana misi di markas.", prompt: "Auto-director: blueprint & briefing", image: "" },
+      { id: "zg-2", title: "2. Konflik & Laser Arsip (0:45–8:30)", duration: 465, stage: "naskah", owner: "Bima", vo: "Alarm berbunyi! Laser merah menyilang di lorong server, karakter harus menghindar.", prompt: "Auto-director: stealth laser dodge", image: "" },
+      { id: "zg-3", title: "3. Klimaks Kabur & Outro (8:30–10:00)", duration: 90, stage: "produksi", owner: "Arka", vo: "Berhasil lolos ke cahaya pagi! Jangan lupa subscribe Zulfus Gaming.", prompt: "Auto-director: sprint escape & sunrise", image: "" }
     ];
 
     let scenes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultScenes;
@@ -488,7 +503,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes));
         localStorage.setItem(META_KEY, JSON.stringify(meta));
       } catch {
-        alert("Penyimpanan lokal penuh karena ukuran gambar terlalu besar. Coba hapus gambar di salah satu kartu.");
+        alert("Penyimpanan lokal penuh karena ukuran gambar terlalu besar. Coba hapus gambar override.");
       }
     }
 
@@ -541,19 +556,21 @@
           const globalIdx = scenes.findIndex(item => item.id === s.id);
           const owner = getRole(s.owner);
           const thumbHtml = s.image ? `<img class="scene-thumb" src="${s.image}" alt="${escapeHtml(s.title)}" />` : "";
+          const plan = analyzeSceneAI(s);
           return `
             <div class="story-card">
               <div class="story-top">
                 <div class="story-title">${escapeHtml(s.title)}</div>
                 <div class="badges">
+                  <span class="dur-badge">AI: ${plan.modeLabel}</span>
                   <span class="dur-badge">${Number(s.duration) || 0} dtk (${formatClock(s.duration)})</span>
                   <span class="stage-badge badge-${s.stage}">${s.stage}</span>
                 </div>
               </div>
               ${thumbHtml}
               <div class="scene-grid">
-                <div class="scene-box"><strong>Voice Over / Dialog</strong>${escapeHtml(s.vo)}</div>
-                <div class="scene-box"><strong>Prompt Visual</strong>${escapeHtml(s.prompt)}</div>
+                <div class="scene-box"><strong>Voice Over / Jalur Cerita</strong>${escapeHtml(s.vo)}</div>
+                <div class="scene-box"><strong>Arah Animasi AI</strong>${escapeHtml(s.prompt || plan.autoPrompt)}</div>
               </div>
               <div class="story-footer">
                 <div class="owner-chip">
@@ -592,21 +609,257 @@
       document.getElementById("nextBtn").disabled = currentStageIndex === stages.length - 1;
     }
 
-    function setStage(idx) { currentStageIndex = idx; renderPills(); renderContent(); }
-    function moveScene(idx, delta) {
-      const t = idx + delta;
-      if (t < 0 || t >= scenes.length) return;
-      [scenes[idx], scenes[t]] = [scenes[t], scenes[idx]];
-      saveAll(); renderContent();
-    }
-    function copyPrompt(id) {
-      const s = scenes.find(x => x.id === id);
-      if (!s) return;
-      navigator.clipboard?.writeText(`${s.title}\nVO: ${s.vo}\nPrompt: ${s.prompt}`);
-      alert("Prompt disalin.");
+    // === MESIN "PIKIRAN AI" LOKAL UNTUK ALUR ANIMASI ===
+    function analyzeSceneAI(scene) {
+      const text = `${scene.title || ""} ${scene.vo || ""} ${scene.prompt || ""}`.toLowerCase();
+      if (/laser|alarm|stealth|menyelinap|konflik|hack|server|arsip|bahaya|musuh/.test(text)) {
+        return {
+          theme: "stealth",
+          modeLabel: "Stealth & Laser",
+          tempo: 165,
+          bgTop: "#111827",
+          bgBottom: "#1f2937",
+          accent: "#38bdf8",
+          danger: "#ef4444",
+          autoPrompt: "Karakter menghindar dari laser merah & biru di lorong server"
+        };
+      }
+      if (/kabur|lari|lolos|keluar|escape|sprint|menang|klimaks|outro|subscribe/.test(text)) {
+        return {
+          theme: "escape",
+          modeLabel: "Sprint & Sunrise",
+          tempo: 150,
+          bgTop: "#fdba74",
+          bgBottom: "#334155",
+          accent: "#22d3ee",
+          danger: "#f59e0b",
+          autoPrompt: "Karakter berlari keluar pintu menuju cahaya pagi & speedlines"
+        };
+      }
+      return {
+        theme: "briefing",
+        modeLabel: "Blueprint & Hook",
+        tempo: 110,
+        bgTop: "#1e293b",
+        bgBottom: "#0f172a",
+        accent: "#60a5fa",
+        danger: "#38bdf8",
+        autoPrompt: "Karakter memindai hologram blueprint misi dengan kamera orbit"
+      };
     }
 
-    // Upload & kompres gambar kartu
+    function drawAnimeCharacter(ctx, x, y, t, theme, accent) {
+      ctx.save();
+      const isSprint = theme === "escape";
+      const isStealth = theme === "stealth";
+      const bob = Math.sin(t * (isSprint ? 14 : isStealth ? 9 : 4)) * (isSprint ? 12 : 5);
+      const lean = isSprint ? 0.22 : isStealth ? 0.12 : 0;
+
+      ctx.translate(x, y + bob);
+      ctx.rotate(lean);
+
+      // Bayangan
+      ctx.fillStyle = "rgba(0,0,0,0.35)";
+      ctx.beginPath();
+      ctx.ellipse(0, 96 - bob, 44, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Kaki animasi
+      const legSwing = Math.sin(t * (isSprint ? 14 : 7)) * (isSprint ? 26 : 10);
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 16;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-12, 34);
+      ctx.lineTo(-12 + legSwing, 86);
+      ctx.moveTo(12, 34);
+      ctx.lineTo(12 - legSwing, 86);
+      ctx.stroke();
+
+      // Hoodie gelap + aksen Z
+      ctx.fillStyle = "#1f2937";
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-34, -22, 68, 66, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.font = "900 24px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Z", 0, 18);
+
+      // Kepala & rambut anime
+      ctx.fillStyle = "#f1c29b";
+      ctx.beginPath();
+      ctx.arc(0, -52, 29, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Headphone
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(0, -54, 34, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.stroke();
+
+      // Rambut spike + highlight
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.moveTo(-30, -56);
+      ctx.lineTo(-38, -86);
+      ctx.lineTo(-14, -76);
+      ctx.lineTo(-4, -98);
+      ctx.lineTo(14, -78);
+      ctx.lineTo(36, -90);
+      ctx.lineTo(28, -54);
+      ctx.closePath();
+      ctx.fill();
+
+      // Mata
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.arc(-10, -50, 4.5, 0, Math.PI * 2);
+      ctx.arc(12, -50, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawAutoSceneFrame(ctx, canvas, scene, plan, elapsedMs, durMs, clientName) {
+      const p = Math.min(1, elapsedMs / durMs);
+      const t = elapsedMs / 1000;
+
+      // Latar gradasi dinamis
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, plan.bgTop);
+      grad.addColorStop(1, plan.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (plan.theme === "stealth") {
+        // Rak server & laser bergerak
+        ctx.fillStyle = "rgba(15, 23, 42, 0.7)";
+        for (let i = 0; i < 6; i++) {
+          const rx = 60 + i * 200;
+          ctx.fillRect(rx, 90, 90, 410);
+        }
+        for (let l = 0; l < 4; l++) {
+          const ly = 160 + Math.sin(t * 2.2 + l * 1.4) * 110;
+          ctx.strokeStyle = l % 2 === 0 ? plan.danger : plan.accent;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(0, ly);
+          ctx.lineTo(canvas.width, 520 - ly * 0.4);
+          ctx.stroke();
+        }
+      } else if (plan.theme === "escape") {
+        // Matahari & speedlines
+        const sunGrad = ctx.createRadialGradient(1040, 170, 20, 1040, 170, 320);
+        sunGrad.addColorStop(0, "rgba(254, 240, 138, 0.9)");
+        sunGrad.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 14; i++) {
+          const y = 70 + i * 34;
+          const offset = ((t * 420 + i * 110) % (canvas.width + 200)) - 200;
+          ctx.beginPath();
+          ctx.moveTo(offset, y);
+          ctx.lineTo(offset + 140, y);
+          ctx.stroke();
+        }
+      } else {
+        // Hologram blueprint
+        ctx.strokeStyle = "rgba(96, 165, 250, 0.25)";
+        ctx.lineWidth = 2;
+        const rot = t * 0.25;
+        ctx.save();
+        ctx.translate(820, 270);
+        ctx.rotate(rot);
+        ctx.strokeRect(-140, -90, 280, 180);
+        ctx.beginPath();
+        ctx.arc(0, 0, 70, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Lantai
+      ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+      ctx.fillRect(0, 505, canvas.width, 215);
+
+      // Karakter anime bergerak mengikuti alur
+      let charX = canvas.width * 0.35 + Math.sin(t * 1.1) * 70;
+      if (plan.theme === "escape") charX = 180 + p * 860;
+      if (plan.theme === "stealth") charX = canvas.width * 0.5 + Math.cos(t * 1.8) * 180;
+      drawAnimeCharacter(ctx, charX, 415, t, plan.theme, plan.accent);
+
+      // Overlay teks & subtitle
+      ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+      ctx.fillRect(40, 545, canvas.width - 80, 145);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`${clientName || "Zulfus Gaming"} · AI: ${plan.modeLabel}`, 48, 52);
+
+      ctx.textAlign = "center";
+      ctx.font = "bold 30px system-ui, sans-serif";
+      ctx.fillText(scene.title, canvas.width / 2, 588);
+
+      ctx.font = "22px system-ui, sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      drawWrapped(ctx, scene.vo, canvas.width / 2, 632, 1120, 30);
+    }
+
+    // === AUDIO ENGINE (WEB AUDIO + TTS) ===
+    function createAutoAudioGraph(stream) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const dest = ctx.createMediaStreamDestination();
+      dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+
+      const master = ctx.createGain();
+      master.gain.value = 0.14;
+      master.connect(dest);
+      master.connect(ctx.destination);
+
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.value = 220;
+      osc.connect(master);
+      osc.start();
+
+      let step = 0;
+      const notes = [220, 277.18, 329.63, 293.66];
+      const timer = setInterval(() => {
+        const freq = notes[step % notes.length];
+        osc.frequency.setTargetAtTime(freq, ctx.currentTime, 0.04);
+        step++;
+      }, 420);
+
+      return {
+        stop: () => {
+          clearInterval(timer);
+          try { osc.stop(); } catch {}
+          try { ctx.close(); } catch {}
+          window.speechSynthesis?.cancel();
+        }
+      };
+    }
+
+    function speakVO(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "id-ID";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Upload & kompres gambar override
     document.getElementById("inputImage").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -621,7 +874,7 @@
           c.height = Math.round(img.height * scale);
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
           pendingImageData = c.toDataURL("image/jpeg", 0.8);
-          document.getElementById("imagePreviewNote").textContent = `Gambar siap: ${file.name}`;
+          document.getElementById("imagePreviewNote").textContent = `Override siap: ${file.name}`;
         };
         img.src = reader.result;
       };
@@ -631,14 +884,20 @@
     document.getElementById("clearImageBtn").addEventListener("click", () => {
       pendingImageData = "";
       document.getElementById("inputImage").value = "";
-      document.getElementById("imagePreviewNote").textContent = "Gambar dihapus (akan memakai latar bawaan).";
+      document.getElementById("imagePreviewNote").textContent = "Mode Auto-Anime aktif (tidak perlu upload gambar).";
     });
 
-    // Render Video Lokal (.webm)
     const renderModal = document.getElementById("renderModal");
-    document.getElementById("openRenderBtn").addEventListener("click", () => renderModal.classList.add("show"));
-    document.getElementById("closeRenderBtn").addEventListener("click", () => { renderAbort = true; renderModal.classList.remove("show"); });
-    document.getElementById("stopRenderBtn").addEventListener("click", () => { renderAbort = true; });
+    document.getElementById("openRenderBtn").addEventListener("click", () => {
+      const first = getFilteredScenes()[0];
+      if (first) {
+        const plan = analyzeSceneAI(first);
+        document.getElementById("aiDecisionBadge").textContent = `AI Sutradara: ${plan.modeLabel} — ${plan.autoPrompt}`;
+      }
+      renderModal.classList.add("show");
+    });
+    document.getElementById("closeRenderBtn").addEventListener("click", () => { renderAbort = true; window.speechSynthesis?.cancel(); renderModal.classList.remove("show"); });
+    document.getElementById("stopRenderBtn").addEventListener("click", () => { renderAbort = true; window.speechSynthesis?.cancel(); });
 
     function drawWrapped(ctx, text, x, y, maxWidth, lineHeight) {
       const words = String(text || "").split(/\s+/);
@@ -665,17 +924,24 @@
       const ctx = canvas.getContext("2d");
       const stream = canvas.captureStream(30);
 
-      let audioCtx, audioEl, audioSource;
+      const audioEngine = document.getElementById("audioEngine").value;
       const audioFile = document.getElementById("renderAudioFile").files[0];
+
+      let manualAudioEl = null;
+      let autoAudio = null;
+
       if (audioFile) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        audioEl = new Audio(URL.createObjectURL(audioFile));
-        audioSource = audioCtx.createMediaElementSource(audioEl);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        manualAudioEl = new Audio(URL.createObjectURL(audioFile));
+        const src = audioCtx.createMediaElementSource(manualAudioEl);
         const dest = audioCtx.createMediaStreamDestination();
-        audioSource.connect(dest);
-        audioSource.connect(audioCtx.destination);
+        src.connect(dest);
+        src.connect(audioCtx.destination);
         dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-        audioEl.play().catch(() => {});
+        manualAudioEl.play().catch(() => {});
+      } else if (audioEngine === "synth" || audioEngine === "both") {
+        autoAudio = createAutoAudioGraph(stream);
       }
 
       const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
@@ -695,7 +961,12 @@
       for (let i = 0; i < list.length; i++) {
         if (renderAbort) break;
         const sc = list[i];
-        const durMs = mode === "demo" ? 3000 : Math.max(1, Number(sc.duration) || 5) * 1000;
+        const plan = analyzeSceneAI(sc);
+        document.getElementById("aiDecisionBadge").textContent = `AI Sutradara: ${plan.modeLabel} — ${plan.autoPrompt}`;
+
+        if (!audioFile && audioEngine === "both") speakVO(sc.vo);
+
+        const durMs = mode === "demo" ? 6000 : Math.max(1, Number(sc.duration) || 5) * 1000;
         const start = performance.now();
 
         let imgEl = null;
@@ -711,14 +982,7 @@
         while (performance.now() - start < durMs && !renderAbort) {
           const elapsed = performance.now() - start;
           const p = Math.min(1, elapsed / durMs);
-          document.getElementById("renderStatus").textContent = `Merender adegan ${i + 1}/${list.length}: ${sc.title} (${Math.round(p * 100)}%)`;
-
-          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-          if (sc.stage === "riset") { grad.addColorStop(0, "#431407"); grad.addColorStop(1, "#1e293b"); }
-          else if (sc.stage === "naskah") { grad.addColorStop(0, "#064e3b"); grad.addColorStop(1, "#0f172a"); }
-          else { grad.addColorStop(0, "#1e1b4b"); grad.addColorStop(1, "#0f172a"); }
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          document.getElementById("renderStatus").textContent = `AI merender ${i + 1}/${list.length}: ${sc.title} (${Math.round(p * 100)}%)`;
 
           if (imgEl && imgEl.naturalWidth) {
             const zoom = 1 + p * 0.08;
@@ -729,47 +993,28 @@
             ctx.fillStyle = "rgba(15, 23, 42, 0.45)";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
           } else {
-            const pulse = Math.sin(elapsed / 350) * 12;
-            ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
-            ctx.beginPath();
-            ctx.arc(canvas.width / 2 + pulse, 230, 74, 0, Math.PI * 2);
-            ctx.fill();
+            drawAutoSceneFrame(ctx, canvas, sc, plan, elapsed, durMs, meta.client);
           }
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 24px system-ui, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText(meta.client || "Zulfus Gaming", 48, 56);
-
-          ctx.textAlign = "center";
-          ctx.font = "bold 38px system-ui, sans-serif";
-          ctx.fillText(sc.title, canvas.width / 2, 355);
-
-          ctx.font = "26px system-ui, sans-serif";
-          ctx.fillStyle = "#e2e8f0";
-          drawWrapped(ctx, sc.vo, canvas.width / 2, 430, 1080, 38);
-
-          ctx.font = "italic 20px system-ui, sans-serif";
-          ctx.fillStyle = "#93c5fd";
-          drawWrapped(ctx, `Prompt: ${sc.prompt}`, canvas.width / 2, 645, 1120, 28);
 
           await new Promise(r => requestAnimationFrame(r));
         }
       }
 
       if (recorder.state !== "inactive") recorder.stop();
-      if (audioEl) audioEl.pause();
+      if (manualAudioEl) manualAudioEl.pause();
+      if (autoAudio) autoAudio.stop();
+
       const blob = await done;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "zulfus-gaming-kartu.webm";
+      a.download = "zulfus-gaming-auto-anime.webm";
       a.click();
       URL.revokeObjectURL(url);
 
       document.getElementById("startRenderBtn").disabled = false;
       document.getElementById("stopRenderBtn").disabled = true;
-      document.getElementById("renderStatus").textContent = "Selesai! File .webm sudah diunduh.";
+      document.getElementById("renderStatus").textContent = "Selesai! Video anime otomatis (.webm) sudah diunduh.";
     });
 
     // Meta & Sheets
@@ -852,7 +1097,7 @@
       document.getElementById("storyForm").reset();
       document.getElementById("inputDuration").value = 60;
       pendingImageData = "";
-      document.getElementById("imagePreviewNote").textContent = "Belum ada gambar terpasang.";
+      document.getElementById("imagePreviewNote").textContent = "Mode Auto-Anime aktif (tidak perlu upload gambar).";
       const activeId = stages[currentStageIndex].id;
       if (activeId !== "lobi") document.getElementById("inputStage").value = activeId;
       formModal.classList.add("show");
@@ -861,14 +1106,16 @@
     document.getElementById("storyForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = document.getElementById("storyId").value;
+      const voText = document.getElementById("inputVo").value.trim();
+      const promptInput = document.getElementById("inputPrompt").value.trim();
       const payload = {
         id: id || "zg-" + Date.now(),
         title: document.getElementById("inputTitle").value.trim(),
         duration: Number(document.getElementById("inputDuration").value) || 60,
         stage: document.getElementById("inputStage").value,
         owner: document.getElementById("inputOwner").value,
-        vo: document.getElementById("inputVo").value.trim(),
-        prompt: document.getElementById("inputPrompt").value.trim(),
+        vo: voText,
+        prompt: promptInput || analyzeSceneAI({ title: document.getElementById("inputTitle").value, vo: voText }).autoPrompt,
         image: pendingImageData || ""
       };
       if (id) { const i = scenes.findIndex(s => s.id === id); if (i !== -1) scenes[i] = payload; }
@@ -889,8 +1136,8 @@
       document.getElementById("inputImage").value = "";
       pendingImageData = s.image || "";
       document.getElementById("imagePreviewNote").textContent = pendingImageData
-        ? "Gambar sudah tersimpan pada kartu ini (pilih file baru untuk mengganti)."
-        : "Belum ada gambar terpasang.";
+        ? "Gambar override aktif pada kartu ini."
+        : "Mode Auto-Anime aktif (tidak perlu upload gambar).";
       formModal.classList.add("show");
     }
     function deleteScene(id) {
