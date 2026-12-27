@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KartuKisah Studio — Tahap 5 (YouTube 10m + Sheets)</title>
+  <title>KartuKisah Studio — Tahap 5 (YouTube 10m + Sheets + Render)</title>
   <style>
     :root {
       --bg: #f5f6f8;
@@ -13,8 +13,6 @@
       --border: #e5e7eb;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
-      --ok: #047857;
-      --ok-soft: #ecfdf5;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --radius: 14px;
@@ -41,7 +39,7 @@
     }
 
     .header-inner {
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -69,9 +67,9 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
-    main { max-width: 880px; width: 100%; margin: 0 auto; padding: 18px 16px; }
+    main { max-width: 920px; width: 100%; margin: 0 auto; padding: 18px 16px; }
 
-    .project-bar {
+    .project-bar, .sheet-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -82,75 +80,42 @@
       gap: 10px;
     }
 
-    .project-top { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .project-inputs { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
-    .project-inputs input {
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 13px;
-      min-width: 160px;
-      flex: 1;
-    }
-
-    .dur-wrap { display: flex; flex-direction: column; gap: 5px; }
-    .dur-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--accent); }
-    .progress { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
-
-    .sync-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 12px;
+    .project-top, .sheet-row {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sync-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .sync-row input {
-      flex: 1;
-      min-width: 220px;
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 13px;
-    }
-    .sync-status { font-size: 12px; color: var(--muted); }
-    .sync-status.ok { color: var(--ok); font-weight: 600; }
-    .sync-status.err { color: var(--danger); font-weight: 600; }
-
-    .toolbar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
     }
 
-    .tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--surface);
-      padding: 5px;
-      border-radius: 12px;
+    .project-inputs { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .project-inputs input, .sheet-row input {
+      padding: 8px 11px;
       border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      min-width: 170px;
       flex: 1;
-      min-width: 240px;
     }
 
+    .dur-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--accent); }
+    .progress-wrap { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+
+    .status-note { font-size: 12px; color: var(--muted); }
+
+    .toolbar {
+      display: flex; gap: 8px; margin-bottom: 14px;
+      flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+
+    .tabs {
+      display: flex; gap: 6px; background: var(--surface); padding: 5px;
+      border-radius: 12px; border: 1px solid var(--border); flex: 1; min-width: 240px;
+    }
     .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
+      flex: 1; border: none; background: transparent; padding: 8px 10px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
     .tab-btn.active { background: var(--accent-soft); color: var(--accent); }
 
@@ -163,101 +128,43 @@
     .card-list { display: flex; flex-direction: column; gap: 12px; }
 
     .story-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
     }
 
     .story-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .story-title { font-size: 15px; font-weight: 700; }
 
     .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-    .dur-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #f3f4f6;
-      color: #374151;
-      white-space: nowrap;
-    }
+    .dur-badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; color: #374151; white-space: nowrap; }
 
     .stage-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      white-space: nowrap;
+      font-size: 11px; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; text-transform: uppercase; white-space: nowrap;
     }
     .badge-riset { background: #ffedd5; color: #c2410c; }
     .badge-naskah { background: #d1fae5; color: #047857; }
     .badge-produksi { background: #e0e7ff; color: #4338ca; }
 
-    .scene-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 8px;
-    }
-
-    .scene-box {
-      background: #f9fafb;
-      border: 1px solid #eef0f3;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13px;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
-
-    .scene-box strong {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+    .scene-box { background: #f9fafb; border: 1px solid #eef0f3; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.45; white-space: pre-line; }
+    .scene-box strong { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 
     .story-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid #f3f4f6;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 8px; border-top: 1px solid #f3f4f6; flex-wrap: wrap;
     }
 
     .owner-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .mini-avatar { width: 22px; height: 22px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
 
     .card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-sm {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn-sm { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .btn-sm.danger { color: var(--danger); border-color: #fecaca; background: var(--danger-soft); }
 
     .role-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer;
     }
     .avatar { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 17px; color: #fff; flex-shrink: 0; }
     .role-info { flex: 1; min-width: 0; }
@@ -265,25 +172,13 @@
     .role-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: var(--muted); }
     .role-desc { font-size: 13px; color: var(--muted); }
 
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty-state { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); font-size: 14px; }
 
     .bottom-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px 14px;
-      z-index: 30;
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); padding: 10px 14px 14px; z-index: 30;
     }
-    .bottom-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .bottom-inner { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 
     .stage-nav {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -304,14 +199,14 @@
     .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.show { display: flex; }
 
     .modal {
-      background: var(--surface); border-radius: 16px; max-width: 540px; width: 100%;
-      padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18); max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 16px; max-width: 640px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22); max-height: 92vh; overflow-y: auto;
     }
     .modal h3 { font-size: 17px; margin-bottom: 12px; }
 
@@ -323,22 +218,24 @@
     }
     .form-group textarea { min-height: 78px; resize: vertical; }
 
-    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn-cancel { background: #f3f4f6; border: 1px solid var(--border); color: var(--text); }
     .btn-save { background: var(--accent); border: none; color: #fff; }
 
-    .slide-box {
-      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-      background: #f9fafb; margin-bottom: 14px;
-    }
+    .slide-box { border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: #f9fafb; margin-bottom: 14px; }
     .slide-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .slide-title { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+
+    canvas#renderCanvas {
+      width: 100%; aspect-ratio: 16 / 9; background: #0f172a;
+      border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 10px;
+    }
 
     .hidden { display: none !important; }
 
     @media print {
-      header, .sync-box, .toolbar, .bottom-bar, .card-actions, .io-bar { display: none !important; }
+      header, .sheet-bar, .toolbar, .bottom-bar, .card-actions, .io-bar { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
       .story-card { break-inside: avoid; box-shadow: none; }
     }
@@ -352,10 +249,11 @@
         <div class="brand-logo">K</div>
         <div>
           <h1>KartuKisah Studio</h1>
-          <span>Tahap 5 · YouTube 600d (10m) & Google Sheets</span>
+          <span>Tahap 5 · YouTube 600d (10m) &amp; Render Lokal</span>
         </div>
       </div>
       <div class="header-actions">
+        <button class="btn-ghost" id="openRenderBtn">Render Video (.webm)</button>
         <button class="btn-ghost" id="printBtn">Cetak / PDF</button>
         <button class="btn-ghost" id="openPresentBtn">▶ Storyboard</button>
         <button class="btn-primary" id="addStoryBtn">+ Kartu Adegan</button>
@@ -367,26 +265,26 @@
     <div class="project-bar">
       <div class="project-top">
         <div class="project-inputs">
-          <input type="text" id="projectName" placeholder="Judul episode YouTube (10 menit)..." />
-          <input type="text" id="clientName" placeholder="Nama channel / klien..." />
+          <input type="text" id="projectName" placeholder="Judul episode YouTube..." />
+          <input type="text" id="clientName" placeholder="Nama channel..." />
         </div>
       </div>
-      <div class="dur-wrap">
-        <div class="dur-meta">
-          <span id="totalDurText">Durasi: 0:00 (0 / 600 dtk)</span>
-          <span id="durPctText">0% dari 10m</span>
-        </div>
-        <div class="progress"><div class="progress-bar" id="durBar"></div></div>
+      <div class="dur-meta">
+        <span id="totalDur">Durasi: 0:00 (0 / 600 dtk)</span>
+        <span id="durPct">0% dari 10m</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="durProgress"></div>
       </div>
     </div>
 
-    <div class="sync-box">
-      <div class="sync-row">
-        <input type="url" id="sheetUrlInput" placeholder="Tempel URL Web App Google Apps Script (opsional)..." />
-        <button class="btn-ghost" id="pullBtn">Ambil (Sheets)</button>
-        <button class="btn-primary" id="pushBtn">Simpan (Sheets)</button>
+    <div class="sheet-bar">
+      <div class="sheet-row">
+        <input type="url" id="sheetWebAppUrl" placeholder="Tempel URL Web App Google Apps Script (opsional)..." />
+        <button class="btn-ghost" id="pullSheetBtn">Ambil (Sheets)</button>
+        <button class="btn-primary" id="pushSheetBtn">Simpan (Sheets)</button>
       </div>
-      <div class="sync-status" id="syncStatus">Mode lokal aktif (localStorage). Isi URL Apps Script untuk sinkronisasi cloud.</div>
+      <div class="status-note" id="syncStatus">Mode lokal aktif (localStorage). Isi URL Apps Script untuk sinkronisasi cloud.</div>
     </div>
 
     <div class="toolbar">
@@ -403,7 +301,7 @@
 
     <div class="intro">
       <h2 id="stageTitle">Lobi — Semua Adegan Kartun</h2>
-      <p id="stageSubtitle">Target episode 600 detik (10 menit). Susun riset, VO, prompt animasi, lalu sinkronkan.</p>
+      <p id="stageSubtitle">Target durasi 600 detik (10 menit). Pantau PJ, VO, prompt, atau render langsung ke .webm.</p>
     </div>
 
     <div class="card-list" id="storyList"></div>
@@ -424,7 +322,34 @@
     </div>
   </div>
 
-  <!-- Modal Form Tambah / Edit Adegan -->
+  <!-- Modal Render Video Lokal -->
+  <div class="modal-backdrop" id="renderModal">
+    <div class="modal">
+      <h3>Render Video Kartun Lokal (.webm)</h3>
+      <canvas id="renderCanvas" width="1280" height="720"></canvas>
+      <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="form-group">
+          <label for="renderMode">Mode Durasi</label>
+          <select id="renderMode">
+            <option value="demo">Mode Uji Cepat (3 dtk / kartu)</option>
+            <option value="full">Durasi Asli Kartu (bisa 600 dtk)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="renderAudioFile">Audio VO / Backsound (opsional)</label>
+          <input type="file" id="renderAudioFile" accept="audio/*" />
+        </div>
+      </div>
+      <div class="status-note" id="renderStatus">Siap merender adegan aktif di browser tanpa AI eksternal.</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-save" id="startRenderBtn">Mulai Render &amp; Unduh</button>
+        <button type="button" class="btn-cancel" id="stopRenderBtn" disabled>Stop</button>
+        <button type="button" class="btn-ghost" id="closeRenderBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Form Adegan -->
   <div class="modal-backdrop" id="formModal">
     <div class="modal">
       <h3 id="formTitle">Tambah Kartu Adegan</h3>
@@ -433,10 +358,10 @@
         <div class="form-row">
           <div class="form-group">
             <label for="inputTitle">Judul Adegan / Babak</label>
-            <input type="text" id="inputTitle" placeholder="Contoh: Babak 1 — Hook YouTube" required />
+            <input type="text" id="inputTitle" required />
           </div>
           <div class="form-group">
-            <label for="inputDuration">Durasi (max 600)</label>
+            <label for="inputDuration">Durasi (dtk)</label>
             <input type="number" id="inputDuration" min="1" max="600" value="60" required />
           </div>
         </div>
@@ -444,9 +369,9 @@
           <div class="form-group">
             <label for="inputStage">Tahap Produksi</label>
             <select id="inputStage">
-              <option value="riset">Riset & Gaya</option>
-              <option value="naskah">Naskah & Suara</option>
-              <option value="produksi">Animasi & QC</option>
+              <option value="riset">Riset &amp; Gaya</option>
+              <option value="naskah">Naskah &amp; Suara</option>
+              <option value="produksi">Animasi &amp; QC</option>
             </select>
           </div>
           <div class="form-group">
@@ -456,11 +381,11 @@
         </div>
         <div class="form-group">
           <label for="inputVo">Voice Over / Dialog</label>
-          <textarea id="inputVo" placeholder="Teks narasi atau dialog karakter..." required></textarea>
+          <textarea id="inputVo" required></textarea>
         </div>
         <div class="form-group">
           <label for="inputPrompt">Prompt Visual / Arah Animasi</label>
-          <textarea id="inputPrompt" placeholder="Gaya kartun, sudut kamera, gerakan, pencahayaan..." required></textarea>
+          <textarea id="inputPrompt" required></textarea>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-cancel" id="cancelForm">Batal</button>
@@ -513,64 +438,54 @@
   </div>
 
   <script>
-    const TARGET_SECONDS = 600; // 10 menit YouTube
-    const STORAGE_KEY = "kartukisah_cartoon_v5";
-    const META_KEY = "kartukisah_meta_v5";
-    const SHEET_URL_KEY = "kartukisah_sheet_url_v5";
+    const TARGET_DURATION = 600;
+    const STORAGE_KEY = "kartukisah_zulfus_v5_scenes";
+    const META_KEY = "kartukisah_zulfus_v5_meta";
+    const SHEET_URL_KEY = "kartukisah_zulfus_sheet_url";
 
     const stages = [
-      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Semua Adegan Kartun", subtitle: "Target durasi 600 detik (10 menit). Pantau PJ, VO, dan prompt." },
-      { id: "riset", label: "Riset", dot: "#ea580c", title: "Riset Topik & Gaya Uji", subtitle: "Sumber materi, referensi, dan look-dev karakter." },
+      { id: "lobi", label: "Lobi", dot: "#f59e0b", title: "Lobi — Semua Adegan Kartun", subtitle: "Target durasi 600 detik (10 menit). Pantau PJ, VO, prompt, atau render langsung ke .webm." },
+      { id: "riset", label: "Riset", dot: "#ea580c", title: "Riset Topik & Gaya Uji", subtitle: "Sumber materi, referensi, dan look-dev." },
       { id: "naskah", label: "Naskah", dot: "#10b981", title: "Naskah, Suara & Thumbnail", subtitle: "Dialog karakter, VO, dan paket unggah." },
       { id: "produksi", label: "Produksi", dot: "#6366f1", title: "Animasi, Render & QC", subtitle: "Prompt visual, render adegan, dan cek mutu." }
     ];
 
     const roles = [
-      { initial: "N", name: "Nara", color: "#ea580c", stage: "riset", short: "Riset topik & sumber", desc: "Menyiapkan fakta, sudut cerita, dan referensi episode kartun.", output: "Brief riset & sumber rujukan." },
+      { initial: "N", name: "Nara", color: "#ea580c", stage: "riset", short: "Riset topik & sumber", desc: "Menyiapkan fakta, sudut cerita, dan referensi episode.", output: "Brief riset & sumber rujukan." },
       { initial: "K", name: "Kirana", color: "#7c3aed", stage: "riset", short: "Gaya & gambar uji", desc: "Mengunci desain karakter, palet warna, dan frame uji.", output: "Style guide & character sheet." },
-      { initial: "B", name: "Bima", color: "#059669", stage: "naskah", short: "Naskah & suara", desc: "Menulis dialog, narasi VO, dan catatan emosi pengisi suara.", output: "Skrip VO per adegan." },
+      { initial: "B", name: "Bima", color: "#059669", stage: "naskah", short: "Naskah & suara", desc: "Menulis dialog, narasi VO, dan catatan emosi.", output: "Skrip VO per adegan." },
       { initial: "A", name: "Arka", color: "#2563eb", stage: "produksi", short: "Animasi & render", desc: "Mengerjakan gerak karakter, kamera, dan render video.", output: "Clip animasi siap gabung." },
-      { initial: "M", name: "Mila", color: "#db2777", stage: "naskah", short: "Thumbnail & paket unggah", desc: "Menyiapkan thumbnail klik-tinggi, judul, dan deskripsi.", output: "Upload kit siap tayang." },
-      { initial: "S", name: "Sora", color: "#ca8a04", stage: "produksi", short: "Produser & cek mutu", desc: "Menjaga sinkronisasi suara-visual, durasi, dan jadwal rilis.", output: "Approval master video." }
+      { initial: "M", name: "Mila", color: "#db2777", stage: "naskah", short: "Thumbnail & paket unggah", desc: "Menyiapkan thumbnail, judul, dan deskripsi YouTube.", output: "Upload kit siap tayang." },
+      { initial: "S", name: "Sora", color: "#ca8a04", stage: "produksi", short: "Produser & cek mutu", desc: "Menjaga sinkronisasi durasi 600s dan jadwal rilis.", output: "Approval master video." }
     ];
 
     const defaultScenes = [
-      { id: "sc-1", title: "Adegan 1 — Hook & Pembuka", duration: 60, stage: "riset", owner: "Kirana", vo: "Pembuka episode 10 menit: tarik perhatian penonton sejak detik pertama.", prompt: "Kartun 2D hangat, kamera zoom in perlahan, pencahayaan dramatis." },
-      { id: "sc-2", title: "Adegan 2 — Konflik & Inti Cerita", duration: 300, stage: "naskah", owner: "Bima", vo: "Bagian utama cerita/pembahasan dengan contoh nyata dan dialog.", prompt: "Transisi antar-lokasi, ekspresi karakter variatif, pacing stabil." },
-      { id: "sc-3", title: "Adegan 3 — Klimaks & Penutup", duration: 240, stage: "produksi", owner: "Arka", vo: "Puncak cerita, kesimpulan, dan ajakan subscribe/komentar.", prompt: "Shot lebar, efek cahaya akhir, kartu penutup channel." }
+      { id: "zg-1", title: "1. Cold Open & Hook (0:00–0:45)", duration: 45, stage: "riset", owner: "Kirana", vo: "Halo tim Zulfus Gaming! Di episode 10 menit ini kita bongkar momen paling menegangkan.", prompt: "2D cartoon style, clean lineart, warm rim light, slow zoom in, 16:9" },
+      { id: "zg-2", title: "2. Konflik & Inti Cerita (0:45–8:30)", duration: 465, stage: "naskah", owner: "Bima", vo: "Inti cerita, konflik utama, dan plot twist di gedung arsip.", prompt: "2D cartoon style, dark archive corridor, dynamic camera pans, 16:9" },
+      { id: "zg-3", title: "3. Klimaks, Outro & CTA (8:30–10:00)", duration: 90, stage: "produksi", owner: "Arka", vo: "Penutup misi, kesimpulan, dan ajakan subscribe Zulfus Gaming.", prompt: "2D cartoon style, wide shot, golden flare, end-screen layout, 16:9" }
     ];
 
     let scenes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultScenes;
-    let meta = JSON.parse(localStorage.getItem(META_KEY) || "null") || { project: "Episode YouTube 10 Menit", client: "Channel Kartun" };
-    let sheetUrl = localStorage.getItem(SHEET_URL_KEY) || "";
+    let meta = JSON.parse(localStorage.getItem(META_KEY) || "null") || { project: "Zulfus Gaming — Episode Spesial 10 Menit", client: "Zulfus Gaming" };
     let currentStageIndex = 0;
     let slideIndex = 0;
+    let renderAbort = false;
+    let activeRecorder = null;
 
     function saveAll() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes));
       localStorage.setItem(META_KEY, JSON.stringify(meta));
     }
 
-    function formatClock(sec) {
-      const s = Math.max(0, Number(sec) || 0);
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${String(r).padStart(2, "0")}`;
-    }
-
     function getRole(name) { return roles.find(r => r.name === name) || roles[0]; }
     function escapeHtml(text) { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
-
-    function setSyncStatus(msg, type = "") {
-      const el = document.getElementById("syncStatus");
-      el.textContent = msg;
-      el.className = "sync-status" + (type ? " " + type : "");
+    function formatClock(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
     }
 
     function renderOwnerOptions() {
-      document.getElementById("inputOwner").innerHTML = roles.map(r =>
-        `<option value="${r.name}">${r.name} — ${r.short}</option>`
-      ).join("");
+      document.getElementById("inputOwner").innerHTML = roles.map(r => `<option value="${r.name}">${r.name} — ${r.short}</option>`).join("");
     }
 
     function renderPills() {
@@ -589,24 +504,23 @@
     function renderContent() {
       document.getElementById("projectName").value = meta.project || "";
       document.getElementById("clientName").value = meta.client || "";
-      document.getElementById("sheetUrlInput").value = sheetUrl;
-
-      const totalSec = scenes.reduce((sum, s) => sum + (Number(s.duration) || 0), 0);
-      const pct = Math.min(100, Math.round((totalSec / TARGET_SECONDS) * 100));
-      document.getElementById("totalDurText").textContent = `Durasi: ${formatClock(totalSec)} (${totalSec} / ${TARGET_SECONDS} dtk)`;
-      document.getElementById("durPctText").textContent = `${pct}% dari 10m`;
-      document.getElementById("durBar").style.width = `${pct}%`;
+      document.getElementById("sheetWebAppUrl").value = localStorage.getItem(SHEET_URL_KEY) || "";
 
       const activeStage = stages[currentStageIndex];
       document.getElementById("stageTitle").textContent = activeStage.title;
       document.getElementById("stageSubtitle").textContent = activeStage.subtitle;
       document.getElementById("storyCount").textContent = scenes.length;
 
+      const totalSec = scenes.reduce((sum, s) => sum + (Number(s.duration) || 0), 0);
+      const pct = Math.min(100, Math.round((totalSec / TARGET_DURATION) * 100));
+      document.getElementById("totalDur").textContent = `Durasi: ${formatClock(totalSec)} (${totalSec} / ${TARGET_DURATION} dtk)`;
+      document.getElementById("durPct").textContent = `${pct}% dari 10m`;
+      document.getElementById("durProgress").style.width = `${pct}%`;
+
       const filtered = getFilteredScenes();
       const listEl = document.getElementById("storyList");
-
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">Belum ada kartu adegan di tahap <strong>${activeStage.label}</strong>. Klik <strong>+ Kartu Adegan</strong>.</div>`;
+        listEl.innerHTML = `<div class="empty-state">Belum ada kartu adegan di tahap <strong>${activeStage.label}</strong>.</div>`;
       } else {
         listEl.innerHTML = filtered.map((s) => {
           const globalIdx = scenes.findIndex(item => item.id === s.id);
@@ -662,83 +576,185 @@
     }
 
     function setStage(idx) { currentStageIndex = idx; renderPills(); renderContent(); }
-
     function moveScene(idx, delta) {
-      const target = idx + delta;
-      if (target < 0 || target >= scenes.length) return;
-      [scenes[idx], scenes[target]] = [scenes[target], scenes[idx]];
-      saveAll();
-      renderContent();
+      const t = idx + delta;
+      if (t < 0 || t >= scenes.length) return;
+      [scenes[idx], scenes[t]] = [scenes[t], scenes[idx]];
+      saveAll(); renderContent();
     }
-
     function copyPrompt(id) {
-      const s = scenes.find(item => item.id === id);
+      const s = scenes.find(x => x.id === id);
       if (!s) return;
-      const text = `${s.title} (${s.duration} dtk)\nVO: ${s.vo}\nPrompt: ${s.prompt}`;
-      navigator.clipboard?.writeText(text);
-      alert("Prompt adegan disalin.");
+      navigator.clipboard?.writeText(`${s.title}\nVO: ${s.vo}\nPrompt: ${s.prompt}`);
+      alert("Prompt disalin.");
     }
 
-    // Google Sheets Sync (Apps Script Web App)
-    document.getElementById("sheetUrlInput").addEventListener("change", (e) => {
-      sheetUrl = e.target.value.trim();
-      localStorage.setItem(SHEET_URL_KEY, sheetUrl);
-    });
+    // Render Video Lokal (.webm)
+    const renderModal = document.getElementById("renderModal");
+    document.getElementById("openRenderBtn").addEventListener("click", () => renderModal.classList.add("show"));
+    document.getElementById("closeRenderBtn").addEventListener("click", () => { renderAbort = true; renderModal.classList.remove("show"); });
+    document.getElementById("stopRenderBtn").addEventListener("click", () => { renderAbort = true; });
 
-    document.getElementById("pullBtn").addEventListener("click", async () => {
-      sheetUrl = document.getElementById("sheetUrlInput").value.trim();
-      localStorage.setItem(SHEET_URL_KEY, sheetUrl);
-      if (!sheetUrl) return setSyncStatus("Masukkan URL Web App Apps Script dulu.", "err");
-      setSyncStatus("Mengambil data dari Google Sheets...");
-      try {
-        const res = await fetch(sheetUrl);
-        const data = await res.json();
-        if (Array.isArray(data.scenes)) scenes = data.scenes;
-        if (data.meta) meta = data.meta;
-        saveAll();
-        renderContent();
-        setSyncStatus("Berhasil ambil data dari Google Sheets.", "ok");
-      } catch {
-        setSyncStatus("Gagal ambil data. Cek izin Deploy Web App (Anyone).", "err");
+    function drawWrapped(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let cy = y;
+      for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, cy);
+          line = w;
+          cy += lineHeight;
+        } else {
+          line = test;
+        }
       }
-    });
+      if (line) ctx.fillText(line, x, cy);
+    }
 
-    document.getElementById("pushBtn").addEventListener("click", async () => {
-      sheetUrl = document.getElementById("sheetUrlInput").value.trim();
-      localStorage.setItem(SHEET_URL_KEY, sheetUrl);
-      if (!sheetUrl) return setSyncStatus("Masukkan URL Web App Apps Script dulu.", "err");
-      setSyncStatus("Menyimpan ke Google Sheets...");
-      try {
-        await fetch(sheetUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ meta, scenes })
-        });
-        setSyncStatus("Data dikirim ke Google Sheets. Klik Ambil untuk verifikasi.", "ok");
-      } catch {
-        setSyncStatus("Gagal mengirim data ke Google Sheets.", "err");
+    document.getElementById("startRenderBtn").addEventListener("click", async () => {
+      const list = getFilteredScenes();
+      if (!list.length) return alert("Tidak ada kartu adegan untuk dirender.");
+      renderAbort = false;
+      const canvas = document.getElementById("renderCanvas");
+      const ctx = canvas.getContext("2d");
+      const stream = canvas.captureStream(30);
+
+      let audioCtx, audioEl, audioSource;
+      const audioFile = document.getElementById("renderAudioFile").files[0];
+      if (audioFile) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audioEl = new Audio(URL.createObjectURL(audioFile));
+        audioSource = audioCtx.createMediaElementSource(audioEl);
+        const dest = audioCtx.createMediaStreamDestination();
+        audioSource.connect(dest);
+        audioSource.connect(audioCtx.destination);
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        audioEl.play().catch(() => {});
       }
-    });
 
-    document.getElementById("projectName").addEventListener("input", (e) => { meta.project = e.target.value; saveAll(); });
-    document.getElementById("clientName").addEventListener("input", (e) => { meta.client = e.target.value; saveAll(); });
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+      const recorder = new MediaRecorder(stream, { mimeType: mime });
+      activeRecorder = recorder;
+      const chunks = [];
+      recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
 
-    // Export / Import JSON
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const payload = { targetSeconds: TARGET_SECONDS, meta, scenes };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const done = new Promise(resolve => {
+        recorder.onstop = () => resolve(new Blob(chunks, { type: "video/webm" }));
+      });
+
+      document.getElementById("startRenderBtn").disabled = true;
+      document.getElementById("stopRenderBtn").disabled = false;
+      recorder.start();
+
+      const mode = document.getElementById("renderMode").value;
+      for (let i = 0; i < list.length; i++) {
+        if (renderAbort) break;
+        const sc = list[i];
+        const durMs = mode === "demo" ? 3000 : Math.max(1, Number(sc.duration) || 5) * 1000;
+        const start = performance.now();
+
+        while (performance.now() - start < durMs && !renderAbort) {
+          const elapsed = performance.now() - start;
+          const p = Math.min(1, elapsed / durMs);
+          document.getElementById("renderStatus").textContent = `Merender adegan ${i + 1}/${list.length}: ${sc.title} (${Math.round(p * 100)}%)`;
+
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          if (sc.stage === "riset") { grad.addColorStop(0, "#431407"); grad.addColorStop(1, "#1e293b"); }
+          else if (sc.stage === "naskah") { grad.addColorStop(0, "#064e3b"); grad.addColorStop(1, "#0f172a"); }
+          else { grad.addColorStop(0, "#1e1b4b"); grad.addColorStop(1, "#0f172a"); }
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Animasi karakter/lingkaran sederhana + zoom
+          const pulse = Math.sin(elapsed / 350) * 12;
+          ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
+          ctx.beginPath();
+          ctx.arc(canvas.width / 2 + pulse, 230, 74, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 24px system-ui, sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(meta.client || "Zulfus Gaming", 48, 56);
+
+          ctx.textAlign = "center";
+          ctx.font = "bold 38px system-ui, sans-serif";
+          ctx.fillText(sc.title, canvas.width / 2, 355);
+
+          ctx.font = "26px system-ui, sans-serif";
+          ctx.fillStyle = "#e2e8f0";
+          drawWrapped(ctx, sc.vo, canvas.width / 2, 430, 1080, 38);
+
+          ctx.font = "italic 20px system-ui, sans-serif";
+          ctx.fillStyle = "#93c5fd";
+          drawWrapped(ctx, `Prompt: ${sc.prompt}`, canvas.width / 2, 645, 1120, 28);
+
+          await new Promise(r => requestAnimationFrame(r));
+        }
+      }
+
+      if (recorder.state !== "inactive") recorder.stop();
+      if (audioEl) audioEl.pause();
+      const blob = await done;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "kartukisah-yt-600s.json";
+      a.download = "zulfus-gaming-kartu.webm";
       a.click();
       URL.revokeObjectURL(url);
+
+      document.getElementById("startRenderBtn").disabled = false;
+      document.getElementById("stopRenderBtn").disabled = true;
+      document.getElementById("renderStatus").textContent = "Selesai! File .webm sudah diunduh.";
     });
 
+    // Meta & Sheets
+    document.getElementById("projectName").addEventListener("input", e => { meta.project = e.target.value; saveAll(); });
+    document.getElementById("clientName").addEventListener("input", e => { meta.client = e.target.value; saveAll(); });
+    document.getElementById("sheetWebAppUrl").addEventListener("change", e => localStorage.setItem(SHEET_URL_KEY, e.target.value.trim()));
+
+    document.getElementById("pushSheetBtn").addEventListener("click", async () => {
+      const url = document.getElementById("sheetWebAppUrl").value.trim();
+      localStorage.setItem(SHEET_URL_KEY, url);
+      if (!url) return alert("Isi URL Web App Google Apps Script dulu.");
+      try {
+        await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meta, scenes }) });
+        document.getElementById("syncStatus").textContent = "Terkirim ke Google Sheets.";
+      } catch {
+        document.getElementById("syncStatus").textContent = "Gagal mengirim ke Google Sheets.";
+      }
+    });
+
+    document.getElementById("pullSheetBtn").addEventListener("click", async () => {
+      const url = document.getElementById("sheetWebAppUrl").value.trim();
+      localStorage.setItem(SHEET_URL_KEY, url);
+      if (!url) return alert("Isi URL Web App Google Apps Script dulu.");
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (Array.isArray(data.scenes)) {
+          scenes = data.scenes;
+          if (data.meta) meta = data.meta;
+          saveAll(); renderContent();
+          document.getElementById("syncStatus").textContent = "Data berhasil diambil dari Google Sheets.";
+        }
+      } catch {
+        document.getElementById("syncStatus").textContent = "Gagal mengambil data dari Google Sheets.";
+      }
+    });
+
+    // JSON I/O & Print
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ targetDuration: TARGET_DURATION, meta, scenes }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "zulfus-gaming-600s.json"; a.click();
+      URL.revokeObjectURL(url);
+    });
     document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importFileInput").click());
-    document.getElementById("importFileInput").addEventListener("change", (e) => {
+    document.getElementById("importFileInput").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -746,36 +762,26 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (Array.isArray(parsed)) scenes = parsed;
-          else if (parsed && Array.isArray(parsed.scenes)) {
-            scenes = parsed.scenes;
-            if (parsed.meta) meta = parsed.meta;
-          } else throw new Error("Format tidak valid");
-          saveAll();
-          renderContent();
-          alert("Data JSON berhasil dimuat.");
-        } catch {
-          alert("File JSON tidak valid.");
-        }
+          else if (parsed && Array.isArray(parsed.scenes)) { scenes = parsed.scenes; if (parsed.meta) meta = parsed.meta; }
+          else throw new Error();
+          saveAll(); renderContent();
+          alert("JSON berhasil di-import.");
+        } catch { alert("File JSON tidak valid."); }
       };
       reader.readAsText(file);
       e.target.value = "";
     });
 
-    // Tabs
+    // Tabs & Modals
     document.getElementById("tabStories").addEventListener("click", () => {
-      document.getElementById("tabStories").classList.add("active");
-      document.getElementById("tabTeam").classList.remove("active");
-      document.getElementById("storyList").classList.remove("hidden");
-      document.getElementById("roleList").classList.add("hidden");
+      document.getElementById("tabStories").classList.add("active"); document.getElementById("tabTeam").classList.remove("active");
+      document.getElementById("storyList").classList.remove("hidden"); document.getElementById("roleList").classList.add("hidden");
     });
     document.getElementById("tabTeam").addEventListener("click", () => {
-      document.getElementById("tabTeam").classList.add("active");
-      document.getElementById("tabStories").classList.remove("active");
-      document.getElementById("roleList").classList.remove("hidden");
-      document.getElementById("storyList").classList.add("hidden");
+      document.getElementById("tabTeam").classList.add("active"); document.getElementById("tabStories").classList.remove("active");
+      document.getElementById("roleList").classList.remove("hidden"); document.getElementById("storyList").classList.add("hidden");
     });
 
-    // Form Modal
     const formModal = document.getElementById("formModal");
     document.getElementById("addStoryBtn").addEventListener("click", () => {
       document.getElementById("formTitle").textContent = "Tambah Kartu Adegan";
@@ -787,32 +793,24 @@
       formModal.classList.add("show");
     });
     document.getElementById("cancelForm").addEventListener("click", () => formModal.classList.remove("show"));
-    document.getElementById("storyForm").addEventListener("submit", (e) => {
+    document.getElementById("storyForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = document.getElementById("storyId").value;
-      const dur = Math.min(TARGET_SECONDS, Math.max(1, Number(document.getElementById("inputDuration").value) || 60));
       const payload = {
-        id: id || "sc-" + Date.now(),
+        id: id || "zg-" + Date.now(),
         title: document.getElementById("inputTitle").value.trim(),
-        duration: dur,
+        duration: Number(document.getElementById("inputDuration").value) || 60,
         stage: document.getElementById("inputStage").value,
         owner: document.getElementById("inputOwner").value,
         vo: document.getElementById("inputVo").value.trim(),
         prompt: document.getElementById("inputPrompt").value.trim()
       };
-      if (id) {
-        const i = scenes.findIndex(s => s.id === id);
-        if (i !== -1) scenes[i] = payload;
-      } else {
-        scenes.push(payload);
-      }
-      saveAll();
-      formModal.classList.remove("show");
-      renderContent();
+      if (id) { const i = scenes.findIndex(s => s.id === id); if (i !== -1) scenes[i] = payload; }
+      else scenes.push(payload);
+      saveAll(); formModal.classList.remove("show"); renderContent();
     });
-
     function editScene(id) {
-      const s = scenes.find(item => item.id === id);
+      const s = scenes.find(x => x.id === id);
       if (!s) return;
       document.getElementById("formTitle").textContent = "Edit Kartu Adegan";
       document.getElementById("storyId").value = s.id;
@@ -824,23 +822,16 @@
       document.getElementById("inputPrompt").value = s.prompt;
       formModal.classList.add("show");
     }
-
     function deleteScene(id) {
       if (!confirm("Hapus kartu adegan ini?")) return;
       scenes = scenes.filter(s => s.id !== id);
-      saveAll();
-      renderContent();
+      saveAll(); renderContent();
     }
 
-    // Storyboard Modal
     const presentModal = document.getElementById("presentModal");
     function renderSlide() {
       const list = getFilteredScenes();
-      if (!list.length) {
-        presentModal.classList.remove("show");
-        alert("Tidak ada adegan di tahap ini.");
-        return;
-      }
+      if (!list.length) { presentModal.classList.remove("show"); return; }
       if (slideIndex >= list.length) slideIndex = 0;
       const item = list[slideIndex];
       const badge = document.getElementById("slideStageBadge");
@@ -854,13 +845,11 @@
       document.getElementById("prevSlideBtn").disabled = slideIndex === 0;
       document.getElementById("nextSlideBtn").disabled = slideIndex === list.length - 1;
     }
-
     document.getElementById("openPresentBtn").addEventListener("click", () => { slideIndex = 0; presentModal.classList.add("show"); renderSlide(); });
     document.getElementById("prevSlideBtn").addEventListener("click", () => { if (slideIndex > 0) { slideIndex--; renderSlide(); } });
-    document.getElementById("nextSlideBtn").addEventListener("click", () => { slideIndex++; renderSlide(); });
+    document.getElementById("nextSlideBtn").addEventListener("click", () => { if (slideIndex < getFilteredScenes().length - 1) { slideIndex++; renderSlide(); } });
     document.getElementById("closePresentBtn").addEventListener("click", () => presentModal.classList.remove("show"));
 
-    // Role Modal
     const roleModal = document.getElementById("roleModal");
     function openRoleModal(role) {
       document.getElementById("modalAvatar").textContent = role.initial;
@@ -873,7 +862,6 @@
     }
     document.getElementById("closeRoleModal").addEventListener("click", () => roleModal.classList.remove("show"));
 
-    // Stage Nav
     document.getElementById("prevBtn").addEventListener("click", () => { if (currentStageIndex > 0) setStage(currentStageIndex - 1); });
     document.getElementById("nextBtn").addEventListener("click", () => { if (currentStageIndex < stages.length - 1) setStage(currentStageIndex + 1); });
 
